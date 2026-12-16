@@ -1,5 +1,9 @@
 # Homebrew Updates
 
+![Homebrew Updates screenshot](previews/preview.svg)
+
+*Illustrative mock screenshot; package names and versions are fictional.*
+
 Shows how many Homebrew packages are outdated in the OmniShell bar. Click for the list, installed and latest versions, last check time, and a **Check Now** action.
 
 Requires OmniWM 0.9.5 or later and Homebrew in `/opt/homebrew` or `/usr/local`.

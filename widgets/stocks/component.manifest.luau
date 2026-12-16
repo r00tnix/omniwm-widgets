@@ -8,6 +8,7 @@ return {
     description = "Shows configured ticker prices and daily change in the bar. Open the popout for price, day change, session, range, and an intraday sparkline. Quotes are fetched from Yahoo Finance's unofficial chart endpoint.",
     author = "r00tnix",
     tags = { "stocks", "finance", "Yahoo Finance" },
+    previews = { "previews/preview.svg" },
     category = "Other",
     capabilities = {
         network = { "query1.finance.yahoo.com" },

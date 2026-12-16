@@ -1,5 +1,9 @@
 # Stocks
 
+![Stocks screenshot](previews/preview.svg)
+
+*Illustrative mock screenshot; all ticker values are fictional.*
+
 Shows stock prices in the OmniShell bar, green when up on the day and red when down. Click for a card per symbol with the change, an intraday sparkline, the day's range and the market session.
 
 It needs [OmniWM](https://github.com/OmniNull/OmniWM) 0.9.5 or later.

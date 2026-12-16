@@ -8,5 +8,6 @@ return {
     description = "Shows whether Homebrew formulae and casks are current and lists available updates. Requires the companion brew OmniFlex recipe in this collection to collect package data.",
     author = "r00tnix",
     tags = { "Homebrew", "packages", "updates" },
+    previews = { "previews/preview.svg" },
     category = "Utilities",
 }
