@@ -5,6 +5,7 @@ A collection of OmniShell widgets and a companion OmniFlex recipe for OmniWM. Ea
 ## Packages
 
 - [`widgets/stocks`](widgets/stocks): stock quotes and intraday charts.
+- [`widgets/divider`](widgets/divider): configurable separators and spacing for the bar.
 - [`widgets/cleanshot`](widgets/cleanshot): CleanShot X capture and utility actions.
 - [`widgets/brew`](widgets/brew): outdated Homebrew package status.
 - [`flex/brew`](flex/brew): the recipe that supplies data to the Brew widget.

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="100%" y2="100%"><stop stop-color="#1c2941"/><stop offset="1" stop-color="#111725"/></linearGradient></defs>
+<rect width="1200" height="800" rx="28" fill="url(#bg)"/>
+<circle cx="940" cy="570" r="310" fill="#8e9df0" opacity=".08"/>
+<rect width="1200" height="68" fill="#101522"/>
+<text x="32" y="42" font-family="Verdana" font-size="17" fill="#e8ebf3" font-weight="600">◉  OmniWM</text>
+<text x="210" y="42" font-family="Verdana" font-size="13" fill="#c7cede">● 1　 ● 2　 ● 3</text>
+<text x="835" y="42" font-family="Verdana" font-size="13" fill="#b9c2d2">Wi-Fi　 Volume　 Battery 72%</text>
+<text x="1070" y="42" font-family="Verdana" font-size="13" fill="#e1e5ee">10:24</text>
+<text x="64" y="270" font-family="Verdana" font-size="16" fill="#aeb8ca">OmniShell · Workspace Bar</text>
+<text x="64" y="326" font-family="Verdana" font-size="38" fill="#f0f2f8" font-weight="600">A little space,</text>
+<text x="64" y="373" font-family="Verdana" font-size="38" fill="#f0f2f8" font-weight="600">a clearer bar.</text>
+<text x="64" y="416" font-family="Verdana" font-size="16" fill="#aab4c8">Group your shortcuts and status items with a line, dot, or gap.</text>
+<rect x="64" y="462" width="330" height="38" rx="19" fill="#252d40" stroke="#46516a"/>
+<text x="83" y="487" font-family="Verdana" font-size="11" fill="#d2d8e6" font-weight="700" letter-spacing="1.1">ILLUSTRATIVE · SAMPLE LAYOUT</text>
+<rect x="64" y="548" width="1072" height="92" rx="20" fill="#222a39" stroke="#49546c"/>
+<g font-family="Verdana" font-size="15" fill="#e7ebf4">
+<text x="104" y="602">⌘ Finder</text><text x="265" y="602">◉ Safari</text><text x="405" y="602">▣ Terminal</text>
+<text x="601" y="602">✉ Mail</text><text x="744" y="602">▦ Calendar</text><text x="905" y="602">◷ Clock</text>
+</g>
+<rect x="564" y="573" width="2" height="42" rx="1" fill="#8e9bb1"/>
+<text x="64" y="700" font-family="Verdana" font-size="13" fill="#98a4ba">Divider settings: Style “line”　·　Width 16　·　Length 14　·　Color mutedForeground</text>
+</svg>
