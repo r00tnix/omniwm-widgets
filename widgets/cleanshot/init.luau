@@ -7,41 +7,11 @@
 -- the far end of the menu bar never has to open. Needs CleanShot X 4.7+.
 
 local look = require("@self/look")
+local SECTIONS = require("@self/actions")
 
 -- Let the popout close before CleanShot's capture overlay appears, so the
 -- menu isn't in the screenshot.
 local DELAY = 0.25
-
-local SECTIONS = {
-    {
-        { "Capture Area", "viewfinder", "capture-area" },
-        { "Capture Previous Area", "arrow.counterclockwise", "capture-previous-area" },
-        { "Capture Fullscreen", "rectangle.dashed", "capture-fullscreen" },
-        { "Capture Window", "macwindow", "capture-window" },
-        { "Self-Timer", "timer", "self-timer" },
-        { "Scrolling Capture", "arrow.up.and.down.text.horizontal", "scrolling-capture" },
-        { "All-In-One", "square.grid.2x2", "all-in-one" },
-    },
-    {
-        { "Record Screen", "record.circle", "record-screen" },
-        { "Capture Text", "text.viewfinder", "capture-text" },
-    },
-    {
-        { "Annotate Clipboard Image", "doc.on.clipboard", "open-from-clipboard" },
-        { "Open in Annotate…", "pencil.tip.crop.circle", "open-annotate" },
-        { "Pin Screenshot…", "pin", "pin" },
-        { "Restore Recently Closed", "arrow.uturn.backward", "restore-recently-closed" },
-    },
-    {
-        { "Toggle Desktop Icons", "eye.slash", "toggle-desktop-icons" },
-        { "Capture History", "clock.arrow.circlepath", "open-history" },
-        { "CleanShot Settings…", "gearshape", "open-settings" },
-    },
-}
-
--- CleanShot's outline menu bar icon (menubarIcon from its Assets.car),
--- exported white at 2x since OmniWM images can't be tinted like a template.
-
 
 function render(ctx)
     local size = 18 * look.scale(ctx)

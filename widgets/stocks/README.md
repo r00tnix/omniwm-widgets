@@ -1,6 +1,6 @@
 # Stocks
 
-![Stocks screenshot](previews/preview.svg)
+![Stocks screenshot](previews/preview.png)
 
 *Illustrative mock screenshot; all ticker values are fictional.*
 

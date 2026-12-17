@@ -1,6 +1,6 @@
 # CleanShot X
 
-![CleanShot X screenshot](previews/preview.svg)
+![CleanShot X screenshot](previews/preview.png)
 
 *Illustrative mock screenshot with fictional desktop status values; no CleanShot X app art is included.*
 

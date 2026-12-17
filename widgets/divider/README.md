@@ -2,7 +2,7 @@
 
 Add a line, dot, or empty space to organize items in the OmniShell bar. The divider adapts to horizontal and vertical bars and can be configured with its width, line length, and color.
 
-![Divider widget preview](previews/preview.svg)
+![Divider widget preview](previews/preview.png)
 
 *Illustrative mock screenshot with fictional workspace labels; no live desktop data.*
 

@@ -239,6 +239,11 @@ function quotes.want(symbols: { string }, seconds: number?, state)
     end
 end
 
+-- Stop redrawing an instance that is being removed.
+function quotes.forget(state)
+    states[state] = nil
+end
+
 function quotes.get(symbol: string)
     return data[symbol], fetchedAt[symbol]
 end

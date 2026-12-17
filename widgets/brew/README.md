@@ -1,6 +1,6 @@
 # Homebrew Updates
 
-![Homebrew Updates screenshot](previews/preview.svg)
+![Homebrew Updates screenshot](previews/preview.png)
 
 *Illustrative mock screenshot; package names and versions are fictional.*
 

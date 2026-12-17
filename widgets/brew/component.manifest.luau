@@ -1,3 +1,6 @@
+-- SPDX-License-Identifier: MIT
+-- Copyright (c) 2026 r00tnix
+
 return {
     version = "1.0.0",
     api = 1,
@@ -8,6 +11,8 @@ return {
     description = "Shows whether Homebrew formulae and casks are current and lists available updates. Requires the companion brew OmniFlex recipe in this collection to collect package data.",
     author = "r00tnix",
     tags = { "Homebrew", "packages", "updates" },
-    previews = { "previews/preview.svg" },
+    previews = { "preview.png" },
+    icon = "shippingbox",
+    views = { "compact", "expanded" },
     category = "Utilities",
 }
