@@ -2,7 +2,7 @@
 -- Copyright (c) 2026 r00tnix
 
 return {
-    version = "1.0.0",
+    version = "1.0.1",
     api = 1,
     minOmniWM = "0.9.5",
     license = "MIT",

@@ -51,7 +51,13 @@ end
 local function start(instance)
     stop(instance)
     local function tick()
-        instance.state.timer = omniwm.after(TICK, tick)
+        -- Each island instance has its own timer budget and deinit cancels
+        -- this, so a per-instance loop is safe here (unlike the bar).
+        local handle, err = omniwm.after(TICK, tick)
+        instance.state.timer = handle
+        if not handle then
+            quotes.error = tostring(err)
+        end
         poll(instance)
     end
     tick()
@@ -94,7 +100,7 @@ local function expanded(ctx)
     if quotes.error then
         local text = if string.find(quotes.error, "network_", 1, true)
             then "Allow Yahoo Finance in Settings > Network & Permissions."
-            else "Last update failed: " .. quotes.error
+            else quotes.errorText()
         rows[#rows + 1] = ui.text{ text = text, size = 11, color = "warning", maxWidth = width }
     end
     rows[#rows + 1] = ui.box{ key = "refresh", pad = 5, radius = 7, hover = HOVER, pressScale = 0.97,

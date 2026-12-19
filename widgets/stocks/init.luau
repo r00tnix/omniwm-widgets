@@ -54,6 +54,7 @@ function trigger(ctx, event)
         quotes.start(ctx.state)
     elseif event.name == "refresh" then
         quotes.want(symbols(ctx), ctx.data.seconds)
+        quotes.start(ctx.state)
         quotes.poll(true)
     end
 end
@@ -182,15 +183,18 @@ function popout(ctx)
     for _, symbol in list do
         items[#items + 1] = card(ctx, symbol, width)
     end
-    if quotes.error then
-        local text = if string.find(quotes.error, "network_", 1, true)
-            then "Network access to Yahoo Finance isn't allowed yet. Approve it in Settings > Network & Permissions."
-            else "Last update failed: " .. quotes.error
-        items[#items + 1] = look.text{ text = text, size = 11, color = "warning", maxWidth = width, lines = 3 }
+    local problem = quotes.errorText()
+    if problem then
+        local updated = quotes.updatedAt(list)
+        if updated then
+            problem ..= " Prices are from " .. (ctx.format.date(updated, "MMMdjmm") or "earlier") .. "."
+        end
+        items[#items + 1] = look.text{ text = problem, size = 11, color = "warning", maxWidth = width, lines = 4 }
     end
     items[#items + 1] = ui.row{ w = width, gap = 8, pad = 6, radius = look.radius(8), hover = look.hover,
         onClick = function(next)
             quotes.want(symbols(next), next.data.seconds, next.state)
+            quotes.start(next.state)
             quotes.poll(true)
         end,
         look.glyph{ name = "arrow.clockwise", w = 16, h = 16, color = "secondaryForeground" },

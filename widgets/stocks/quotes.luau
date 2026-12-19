@@ -7,8 +7,12 @@
 -- range, intraday points and trading session hours.
 --
 -- Shared by every instance of the widget (one per display): quotes live in
--- this module, each instance runs a 15 s tick, and a symbol is fetched only
--- when due, so several displays don't multiply requests.
+-- this module, and one module-wide 15 s tick fetches a symbol only when it is
+-- due, so several displays don't multiply requests or timers.
+--
+-- Timers and requests count against a shared OmniWM budget (32 per script
+-- owner, which every bar widget in the shell shares). The module therefore
+-- runs exactly one timer, however many instances come and go.
 
 local quotes = {}
 
@@ -17,6 +21,8 @@ local TICK = 15            -- seconds between due-checks
 local OPEN_AGE = 60        -- fetch interval while a session (pre, regular, post) is on
 local CLOSED_AGE = 1800    -- fetch interval otherwise
 local RETRY_AGE = 120      -- after a failed fetch
+local PENDING_AGE = 60     -- a request with no answer after this is treated as lost
+local REQUEST_TIMEOUT = 15
 local POINTS = 60          -- sparkline points kept per symbol
 quotes.STALE_AGE = 600     -- older than this during a session: shown grey
 quotes.MAX_SYMBOLS = 6     -- OmniWM allows 6 outstanding HTTP requests per widget
@@ -25,12 +31,14 @@ local STORE_KEY = "quotes"
 local data = {}            -- symbol -> quote
 local fetchedAt = {}       -- symbol -> unix seconds of the last successful fetch
 local failedAt = {}        -- symbol -> unix seconds of the last failure
-local pending = {}         -- symbol -> true while a request runs
+local pending = {}         -- symbol -> unix seconds when its request started
 local states = setmetatable({}, { __mode = "k" }) -- ctx.state tables to redraw
 local wanted = {}          -- symbols the latest render asked for
 local loaded = false
+local timer = nil          -- the module's one tick handle
 local clock = 0            -- last known time, from render, for callbacks without os.time
 quotes.error = nil         -- last error text, nil when the last fetch worked
+quotes.errorAt = nil       -- unix seconds of that error
 
 local function now(): number
     if os and os.time then
@@ -154,9 +162,22 @@ local function load()
     end
 end
 
+local function fail(symbol: string?, text: string)
+    local t = now()
+    if symbol then
+        failedAt[symbol] = t
+    end
+    quotes.error = text
+    quotes.errorAt = t
+end
+
 local function due(symbol: string, t: number): boolean
     if pending[symbol] then
-        return false
+        if t - pending[symbol] < PENDING_AGE then
+            return false
+        end
+        -- The callback never came; don't let one lost answer stop updates.
+        pending[symbol] = nil
     end
     if failedAt[symbol] and t - failedAt[symbol] < RETRY_AGE then
         return false
@@ -169,31 +190,33 @@ local function due(symbol: string, t: number): boolean
 end
 
 local function fetch(symbol: string)
-    pending[symbol] = true
+    local started = now()
+    pending[symbol] = started
     local request, err = omniwm.http({
         url = "https://" .. HOST .. "/v8/finance/chart/" .. symbol .. "?range=1d&interval=5m",
         headers = { ["User-Agent"] = "Mozilla/5.0" },
         response = "json",
-        timeout = 15,
+        timeout = REQUEST_TIMEOUT,
     }, function(result)
-        pending[symbol] = nil
+        if pending[symbol] == started then
+            pending[symbol] = nil
+        end
         local q = result.ok and parse(result.json)
         if q then
             data[symbol] = q
             fetchedAt[symbol] = now()
             failedAt[symbol] = nil
             quotes.error = nil
+            quotes.errorAt = nil
             save()
         else
-            failedAt[symbol] = now()
-            quotes.error = if result.error then tostring(result.error) else "unexpected response"
+            fail(symbol, if result.error then tostring(result.error) else "unexpected response")
         end
         redraw()
     end)
     if not request then
         pending[symbol] = nil
-        failedAt[symbol] = now()
-        quotes.error = tostring(err)
+        fail(symbol, tostring(err))
     end
 end
 
@@ -213,19 +236,29 @@ function quotes.poll(force: boolean?)
     end
 end
 
--- Starts an instance's tick loop. Call from a trigger handler.
-function quotes.start(state)
-    states[state] = true
-    if state.timer then
-        return
+local function tick()
+    local handle, err = omniwm.after(TICK, tick)
+    timer = handle
+    if not handle then
+        -- Out of timers: stop here; the next start() (reload, display change,
+        -- Refresh Now) tries again.
+        fail(nil, tostring(err))
+        redraw()
     end
-    local function tick()
-        state.timer = omniwm.after(TICK, tick)
-        quotes.poll(false)
+    quotes.poll(false)
+end
+
+-- Registers an instance for redraws and makes sure the module's one tick
+-- loop runs. Safe to call often. Call from a trigger or click handler.
+function quotes.start(state)
+    if state then
+        states[state] = true
     end
     load()
-    redraw()
-    tick()
+    if timer == nil then
+        redraw()
+        tick()
+    end
 end
 
 -- Called from render/popout: remember what to fetch and the current time.
@@ -246,6 +279,31 @@ end
 
 function quotes.get(symbol: string)
     return data[symbol], fetchedAt[symbol]
+end
+
+-- Newest successful fetch time over the given symbols, or nil.
+function quotes.updatedAt(symbols: { string }): number?
+    local newest = nil
+    for _, symbol in symbols do
+        local at = fetchedAt[symbol]
+        if at and (newest == nil or at > newest) then
+            newest = at
+        end
+    end
+    return newest
+end
+
+-- User-facing text for the last error, or nil.
+function quotes.errorText(): string?
+    local err = quotes.error
+    if err == nil then
+        return nil
+    elseif string.find(err, "network_", 1, true) then
+        return "Network access to Yahoo Finance isn't allowed yet. Approve it in Settings > Network & Permissions."
+    elseif err == "overloaded" then
+        return "OmniWM is out of request slots for widgets right now, so prices can't update."
+    end
+    return "Last update failed: " .. err
 end
 
 function quotes.stale(symbol: string, t: number): boolean
